@@ -235,3 +235,6 @@ bevel(11,4,10,8,brass,bronze,wood);flare(14,18);flare(23,14);badge('experience_b
 line([(10,15),(15,20),(23,10)],mint,4);badge('lime_stained_glass_pane')
 line([(9,16),(23,16)],sun,3);line([(16,9),(16,23)],sun,3);badge('yellow_stained_glass_pane')
 d.arc((12,8,20,18),180,360,fog,2);box(10,14,13,10,steel,ink);box(15,17,3,4,night);badge('black_stained_glass_pane')
+
+import hero_models
+hero_models.generate()

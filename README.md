@@ -11,3 +11,5 @@ Enable one copy of the pack when playing RageDefense. It replaces common item mo
 The bow uses the Java use-duration model property. Rest, draw, partial tension and full tension are distinct models. The menu and quiver variants use custom model data string `chalkvale`. Check the pack in first person and in the inventory after regenerating.
 
 Push the generated assets, pack.mcmeta or packaging script to main to publish a [new release](https://github.com/jasonifiedz/RageDefenseResourcePack/releases/latest). Editing generate.py alone does not redraw the checked-in art. The release job validates the ZIP and Core checks its GitHub SHA-256 digest before offering it to players.
+
+The Overworld sword, both bow sets and iron golem artwork come from [RageMines-ResourcePack](https://github.com/jasonifiedz/RageMines-ResourcePack/tree/afb4623/assets/minecraft). Run `python3 hero_models.py` to rebuild the `rd_overworld` and `rd_cave` selectors without redrawing the fallback art.
