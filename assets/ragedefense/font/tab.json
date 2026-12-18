@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "ragedefense:font/icon.png",
+      "height": 24,
+      "ascent": 12,
+      "chars": ["𝔜"]
+    }
+  ]
+}
