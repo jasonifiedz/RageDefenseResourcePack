@@ -1,4 +1,4 @@
-name: Publish Overworld pack
+name: Publish resource pack
 on:
   push:
     branches: [main]
@@ -27,5 +27,5 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" || exit 0
           tag="pack-1.21.8-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           gh release create "$tag" RageDefenseResourcePack.zip --target "$GITHUB_SHA" --latest \
-            --title "Overworld for Java 1.21.8 • Build $GITHUB_RUN_NUMBER" \
+            --title "RageDefense for Java 1.21.8 • Build $GITHUB_RUN_NUMBER" \
             --notes "Install RageDefenseResourcePack.zip or accept the optional pack in game."
