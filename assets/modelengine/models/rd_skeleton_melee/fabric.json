@@ -1,0 +1,1 @@
+{"textures":{"0":"modelengine:entity/skeleton_melee","particle":"#0"},"elements":[{"from":[7.0,5.000001,8.0],"to":[9.0,8.000001,8.0],"faces":{"south":{"uv":[8.75,3.25,8.5,3.625],"tintindex":0,"rotation":0,"texture":"#0"},"north":{"uv":[8.75,3.125,8.5,2.75],"tintindex":0,"rotation":180,"texture":"#0"}}}],"display":{"gui":{"rotation":[-150.0,-45.0,180.0]}}}
