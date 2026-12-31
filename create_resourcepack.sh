@@ -5,6 +5,23 @@ python3 - <<'PY'
 import zipfile, pathlib, json
 from pathlib import Path
 out=Path("RageDefenseResourcePack.zip")
+def wave_models(z,key,perk=False):
+ # Float 0 is the approved wave speed. The clock also reads flag 0 for a pending perk.
+ def variant(speed):
+  path=key+("_perk" if perk else "")+(f"_{speed}x" if speed>1 else "")
+  layers=[key]
+  if perk:layers.append("wave_perk")
+  if speed>1:layers.append(f"wave_speed/{speed}")
+  for layer in layers:
+   if not Path(f"assets/ragedefense/textures/item/{layer}.png").is_file():
+    raise ValueError(f"Missing {layer}")
+  if path!=key:
+   model={"parent":"minecraft:item/generated","textures":{f"layer{i}":f"ragedefense:item/{layer}" for i,layer in enumerate(layers)}}
+   z.writestr(zipfile.ZipInfo(f"assets/ragedefense/models/item/{path}.json"),json.dumps(model),zipfile.ZIP_DEFLATED)
+  return {"type":"minecraft:model","model":f"ragedefense:item/{path}"}
+ return {"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","index":0,
+         "fallback":variant(1),"entries":[{"threshold":speed,"model":variant(speed)} for speed in (2,3,5)]}
+
 with zipfile.ZipFile(out.with_suffix(".tmp"),"w") as z:
  for f in [Path("pack.mcmeta"),*sorted(Path("assets").rglob("*"))]:
   if not f.is_file() or f.suffix not in {".png",".json",".mcmeta",".ogg"}:continue
@@ -18,6 +35,11 @@ with zipfile.ZipFile(out.with_suffix(".tmp"),"w") as z:
    ref="ragedefense:item/"+key
    model={"parent":"minecraft:item/generated","textures":{"layer0":ref}}
    item={"model":{"type":"minecraft:model","model":ref}}
+   if key=="ui/feather/speed":
+    item["model"]=wave_models(z,key)
+   elif key=="ui/clock/wave":
+    item["model"]={"type":"minecraft:condition","property":"minecraft:custom_model_data","index":0,
+                   "on_true":wave_models(z,key,True),"on_false":wave_models(z,key)}
    for name,definition in [(f"models/item/{key}",model),(f"items/{key}",item)]:
     z.writestr(zipfile.ZipInfo(f"assets/ragedefense/{name}.json"),json.dumps(definition),zipfile.ZIP_DEFLATED)
 with zipfile.ZipFile(out.with_suffix(".tmp")) as z:

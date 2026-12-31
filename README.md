@@ -8,6 +8,10 @@ Edit `generate.py` and run `python3 generate.py` with Pillow installed to redraw
 
 Edit the 16×16 menu PNGs in `assets/ragedefense/textures/item/ui/<material>/<key>.png` directly. The build generates their item and model definitions. The perk guide and countdown share `assets/minecraft/textures/item/rd_clock.png`. The lobby and wave controls use `ui/clock/quick.png` and `ui/clock/wave.png`. After packaging, run `python3 check_icons.py` with Pillow to check the ZIP, material silhouettes and controls in grayscale.
 
+The Start wave and Wave speed icons share the multiplier overlays in `assets/ragedefense/textures/item/wave_speed/`. Core sends the room's active speed in custom model data float 0. The pack uses the base icon at 1× or when the value is absent. Flag 0 adds the `wave_perk.png` sparkle when the player must pick a perk. The stakes button switches from `ui/bell/stakes.png` to `ui/bell/stakes_raised.png` in both the hotbar and perk menu.
+
+Run Core's `node playtest/menu-art.cjs Player --speed` with a local operator who has `ragedefense.speed` to check speeds. Use `playtest/twists.cjs` with `--pack` on the disposable server described in that script to check stakes and perk transitions.
+
 Enable one copy of the pack when playing RageDefense. It replaces common item models and menus for the duration of the session. Disable it before playing elsewhere.
 
 The bow uses the Java use-duration model property. Rest, draw, partial tension and full tension are distinct models. The menu and quiver variants use custom model data string `chalkvale`. Check the pack in first person and in the inventory after regenerating.

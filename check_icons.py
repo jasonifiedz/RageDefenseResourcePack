@@ -10,10 +10,30 @@ ROOT = Path(__file__).resolve().parent
 UI = ROOT / "assets/ragedefense/textures/item/ui"
 
 
+def check_speed_models(pack, model, ref, perk=False):
+    if (model["type"], model["property"], model["index"]) != ("minecraft:range_dispatch", "minecraft:custom_model_data", 0):
+        raise ValueError(f"Wrong wave speed selector for {ref}")
+    if [entry["threshold"] for entry in model["entries"]] != [2, 3, 5]:
+        raise ValueError(f"Unexpected wave speeds for {ref}")
+    for entry in [{"threshold": 1, "model": model["fallback"]}, *model["entries"]]:
+        rate = entry["threshold"]
+        variant = entry["model"]["model"].removeprefix("ragedefense:")
+        layers = json.loads(pack.read(f"assets/ragedefense/models/{variant}.json"))
+        expected = [ref]
+        if perk:
+            expected.append("ragedefense:item/wave_perk")
+        if rate > 1:
+            expected.append(f"ragedefense:item/wave_speed/{rate}")
+        if layers["textures"] != {f"layer{i}": name for i, name in enumerate(expected)}:
+            raise ValueError(f"Wrong {rate}× badge for {ref}")
+    return model["fallback"]
+
+
 def check_icons(pack):
     materials = {}
     icons = {}
-    for path in [*sorted(UI.glob("*/*.png")), ROOT / "assets/minecraft/textures/item/rd_clock.png"]:
+    badges = [UI.parent / "wave_perk.png", *sorted((UI.parent / "wave_speed").glob("*.png"))]
+    for path in [*sorted(UI.glob("*/*.png")), *badges, ROOT / "assets/minecraft/textures/item/rd_clock.png"]:
         name = path.relative_to(ROOT).as_posix()
         if path.read_bytes() != pack.read(name):
             raise ValueError(f"Rebuild the ZIP after changing {name}")
@@ -34,7 +54,15 @@ def check_icons(pack):
             item = json.loads(pack.read(f"assets/ragedefense/items/{model}.json"))
             layers = json.loads(pack.read(f"assets/ragedefense/models/item/{model}.json"))
             ref = f"ragedefense:item/{model}"
-            if item["model"]["model"] != ref or layers["textures"]["layer0"] != ref:
+            base = item["model"]
+            if key == "clock/wave":
+                if (base["type"], base["property"], base["index"]) != ("minecraft:condition", "minecraft:custom_model_data", 0):
+                    raise ValueError("Wrong perk selector")
+                check_speed_models(pack, base["on_true"], ref, perk=True)
+                base = base["on_false"]
+            if key in ("clock/wave", "feather/speed"):
+                base = check_speed_models(pack, base, ref)
+            if base["model"] != ref or layers["textures"]["layer0"] != ref:
                 raise ValueError(f"Broken icon mapping: {key}")
         # Compare visible detail without relying on hue or hidden RGB values.
         gray = Image.new("L", rgba.size, 167)
@@ -42,8 +70,9 @@ def check_icons(pack):
         icons[key] = gray.tobytes()
 
     groups = [
+        ("wave_speed/2", "wave_speed/3", "wave_speed/5"),
         ("gray_dye/affordable", "lime_dye/affordable"),
-        ("bell/warning", "bell/stakes"),
+        ("bell/warning", "bell/stakes", "bell/stakes_raised"),
         ("clock/quick", "clock/wave", "item/rd_clock"),
         ("leather_helmet/solo", "iron_helmet/duo"),
         ("feather/speed", "tipped_arrow/perk_pierce"),
