@@ -186,10 +186,7 @@ poly([(12,6),(20,2),(17,8),(23,14),(29,10),(27,18),(21,19),(13,12)],bronze,ink)
 line([(13,6),(19,3),(16,8),(22,15),(28,12)],sun,2)
 line([(14,10),(21,17),(26,17)],brass,2)
 jewel(6,25,3);finish('shears')
-for r,c in [(14,umber),(13,sun),(12,bronze),(10,ink),(9,green),(8,night)]:
- d.ellipse((16-r,16-r,16+r,16+r),c)
-for x,y in [(4,16),(16,4),(28,16),(16,28)]:bolt(x,y)
-poly([(13,10),(22,16),(13,22)],teal);line([(13,11),(19,15)],ice);finish('clock')
+# The perk guide and countdown use the hand-drawn rd_clock. Only ui/clock/wave is Play.
 rod((5,27),(17,15));goldbar([(4,21),(10,27)],3)
 for r,c in [(10,umber),(9,sun),(8,brass),(7,ink),(6,green)]:
  d.ellipse((20-r,12-r,20+r,12+r),c)
